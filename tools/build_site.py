@@ -1,10 +1,10 @@
-"""Checks the public site folder before it is published. Run:  python3 site/build_site.py
+"""Checks the public site folder before it is published. Run:  python3 tools/build_site.py
 The page itself is the hand-made file site/index.html (a single static page). This script builds nothing:
 it only confirms every image and font the page uses exists, and that nothing private is inside the site folder."""
 import re, sys
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent
+SITE = Path(__file__).resolve().parent.parent / "site"
 page = (SITE / "index.html").read_text(encoding="utf8")
 problems = []
 
@@ -16,7 +16,7 @@ for pattern, what in ((r"/Users/\w+", "a path on this laptop"), (r"gsk_[A-Za-z0-
     if re.search(pattern, page):
         problems.append(f"the page contains {what}")
 
-allowed = {"index.html", "build_site.py"}
+allowed = {"index.html"}
 for p in SITE.iterdir():
     if p.name not in allowed and p.name not in ("img", "fonts") and not p.name.startswith("."):
         problems.append(f"unexpected file in the site folder: {p.name}")

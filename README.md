@@ -50,7 +50,7 @@ Two files are not part of the offline set: `tests/test_twelve.py` calls the AI, 
 
 ## The public page
 
-`site/index.html` is a single static page (with `site/img` and `site/fonts`). Open it in a browser, or serve the `site` folder with any static host. Its request form sends through Web3Forms using a public access key, which is designed to be public.
+`site/index.html` is a single static page (with `site/img` and `site/fonts`). Open it in a browser, or serve the `site` folder with any static host (`python3 tools/build_site.py` checks the folder first). Its request form sends through Web3Forms using a public access key, which is designed to be public.
 
 ## Privacy
 
