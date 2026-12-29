@@ -1,0 +1,12 @@
+# secrets, saved emails, logs: never commit
+.env
+data/
+logs/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# generated email previews built from real cases
+samples/email_preview/case*_update*.*
+# any real customer files
+samples/private/

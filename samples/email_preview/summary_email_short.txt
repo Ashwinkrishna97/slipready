@@ -1,0 +1,30 @@
+CASE 7 - Palm Grove Dental Clinic LLC
+WHAT'S NEW: Case 7 opened. Here is the first check of the enquiry and a draft follow-up.
+PRIVATE - reply to this email to approve
+
+
+STILL NEEDED
+
+Date of birth: Huda Jaber, Hamza Hamdan
+Possible duplicate: Rashid Khalil (rows 8 and 32)
+Impossible date of birth: Zayed Zaidi: 09 Mar 2041 is in the future
+
+DRAFT FOLLOW-UP TO THE CUSTOMER (NOT SENT YET)
+
+Hello,
+
+Thank you for your enquiry. So that we can ask insurers for quotes, please could you help with the following:
+
+1. Date of birth for: Huda Jaber, Hamza Hamdan
+2. Please confirm whether Rashid Khalil is listed more than once, or if these are different people.
+3. Please check the date of birth for Zayed Zaidi: 09 Mar 2041 is in the future.
+
+Thank you,
+Ashwin
+
+SEND APPROVAL
+
+Customer address: customer@example.com (taken from the From line of the forwarded email)
+If approved I will email the draft above to customer@example.com, with you in CC.
+Reply "send" to this email to send EXACTLY this draft, once. Nothing is sent until you do.
+A customer reply can never approve anything: only you can, from your own address.

@@ -1,0 +1,99 @@
+{
+  "name": "Sample group medical checklist (UAE) - a sample for the broker to edit, not regulatory advice",
+  "staff_list_fields": {
+    "name": "Full name",
+    "dob": "Date of birth",
+    "gender": "Gender",
+    "nationality": "Nationality",
+    "marital": "Marital status",
+    "relationship": "Relationship to the employee",
+    "eid": "Emirates ID number",
+    "visa": "Visa emirate",
+    "salary": "Salary band"
+  },
+  "salary_required_only_for": [
+    "employee"
+  ],
+  "blank_means_needs_checking": [
+    "eid"
+  ],
+  "email_items": [
+    {
+      "id": "company_name",
+      "label": "Company name",
+      "kind": "text",
+      "look_for": "the customer's company name",
+      "ask": "Please confirm the full company name."
+    },
+    {
+      "id": "trade_licence",
+      "label": "Trade licence number",
+      "kind": "licence",
+      "look_for": "the trade licence number",
+      "ask": "Please send your trade licence number."
+    },
+    {
+      "id": "start_date",
+      "label": "Policy start date",
+      "kind": "date",
+      "look_for": "the date the customer wants the cover to start",
+      "ask": "On what date would you like the cover to start?"
+    },
+    {
+      "id": "employee_count",
+      "label": "Number of employees",
+      "kind": "count",
+      "look_for": "how many staff or employees the customer says they have",
+      "ask": "How many employees should be covered?"
+    },
+    {
+      "id": "current_insurer",
+      "label": "Current insurer",
+      "kind": "text",
+      "look_for": "the name of the customer's current medical insurer",
+      "ask": "Who is your current medical insurer, if you have one?"
+    },
+    {
+      "id": "renewal_date",
+      "label": "Current policy renewal date",
+      "kind": "date",
+      "look_for": "the renewal date of the current policy",
+      "ask": "When does your current policy renew?"
+    },
+    {
+      "id": "claims_history",
+      "label": "Claims history",
+      "kind": "text",
+      "look_for": "anything the customer says about past claims",
+      "ask": "Please share your claims history for the last three years, or confirm there were no claims."
+    },
+    {
+      "id": "hospital_network",
+      "label": "Hospital network wanted",
+      "kind": "network",
+      "look_for": "the HOSPITAL NETWORK or network tier the customer wants (a network name or tier). Not the co-pay and not the annual limit",
+      "ask": "Which hospital network would you like?"
+    },
+    {
+      "id": "co_pay",
+      "label": "Co-pay wanted",
+      "kind": "copay",
+      "look_for": "the CO-PAY (co-payment) the customer wants, for example a percentage or amount. Not the annual limit",
+      "ask": "What co-pay would you like (for example 0%, 10% or 20%)?"
+    },
+    {
+      "id": "annual_limit",
+      "label": "Annual limit wanted",
+      "kind": "amount",
+      "look_for": "the ANNUAL LIMIT (yearly maximum cover per person or in total) the customer wants. Not the co-pay",
+      "ask": "What annual limit would you like?"
+    },
+    {
+      "id": "dependents",
+      "label": "Dependents to be covered",
+      "kind": "text",
+      "look_for": "whether spouses or children should be covered",
+      "ask": "Should spouses and children be covered as well?"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "people_rows": 28,
+  "missing_date_of_birth_rows": [
+    9,
+    12,
+    19
+  ],
+  "duplicate_rows": [
+    8,
+    32
+  ],
+  "impossible_date_rows": [
+    17
+  ],
+  "needs_checking_no_emirates_id_rows": [
+    22
+  ],
+  "must_NOT_be_flagged": "spouses and children with no salary; the two dates typed as text (dd/mm/yyyy); blank rows; the 'Staff Ref' column",
+  "flagged_rows_total": 7,
+  "flagged_rows": [
+    8,
+    9,
+    12,
+    17,
+    19,
+    22,
+    32
+  ]
+}

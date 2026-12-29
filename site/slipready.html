@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlipReady</title>
+<meta name="description" content="SlipReady gets every customer enquiry ready for the quote slip. For account executives at insurance brokers.">
+<style>
+/* SlipReady. One painting, two colours: night navy and lamp gold. The glowing sheet in the painting is never covered. */
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/Inter-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+:root{
+  --n9:#060B1E; --n8:#0B1530; --n7:#13224A; --n6:#1C2F63;
+  --gold:#E8BC5B; --gold-d:#B98A2C; --cream:#F6EFD9; --paper:#FBF7EA; --ink:#0B1530; --mute:#B9C0D6;
+  --serif:"Bodoni 72","Didot","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--n9);color:var(--cream);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:var(--gold);color:var(--n8);font-weight:700;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:4px;transition:background .15s,transform .15s}
+.btn:hover{background:#F3CE82;transform:translateY(-1px)}
+
+/* ---------- 1. first screen ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--n8)}
+.hero picture,.hero img.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero img.art{object-fit:cover;object-position:50% 100%}   /* anchored to the bottom: the glowing sheet always stays in view */
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,11,30,.5),rgba(6,11,30,0) 55%);pointer-events:none}
+.copy{position:relative;z-index:2;text-align:center;padding:max(5svh,28px) 20px 0}
+.title{font-family:var(--serif);font-weight:700;font-size:min(17vw,17svh);line-height:.95;letter-spacing:-.025em;margin:0;color:var(--cream);text-shadow:0 0 60px rgba(232,188,91,.28)}
+.line{text-wrap:balance;margin:1.4svh 0 0;font-size:clamp(15px,1.6vw,20px);color:var(--mute)}
+.say{word-spacing:.1em;font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,44px);line-height:1.12;max-width:20ch;margin:3svh auto 1.2svh;color:var(--cream);text-wrap:balance}
+.for{margin:0 0 2.6svh;font-size:clamp(15px,1.5vw,18px);color:var(--cream)}
+.cta{display:inline-block}
+.sub{margin:12px 0 0;font-size:14px;color:var(--mute)}
+
+/* a few papers, drifting slowly, kept to the sky and the sides */
+.paper{position:absolute;z-index:1;width:var(--w);aspect-ratio:.74;background:
+  repeating-linear-gradient(to bottom,transparent 0 22%,rgba(11,21,48,.16) 22% 25%) 12% 24%/76% 64% no-repeat,
+  linear-gradient(140deg,#FBF4DD,#D9C79B);border-radius:2px;box-shadow:0 0 28px rgba(232,188,91,.35);
+  left:var(--x);top:var(--y);opacity:.9;transform:rotate(var(--r));animation:drift var(--t) ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{
+  from{transform:translate3d(0,0,0) rotate(var(--r))}
+  to{transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--r) + var(--spin)))}}
+.p1{--w:46px;--x:5%;--y:30%;--r:-18deg;--t:26s;--dx:34px;--dy:-26px;--spin:14deg}
+.p2{--w:30px;--x:14%;--y:50%;--r:22deg;--t:31s;--dx:-24px;--dy:30px;--spin:-18deg}
+.p3{--w:38px;--x:17%;--y:19%;--r:8deg;--t:34s;--dx:30px;--dy:22px;--spin:20deg}
+.p4{--w:50px;--x:90%;--y:26%;--r:16deg;--t:29s;--dx:-34px;--dy:-22px;--spin:-12deg}
+.p5{--w:32px;--x:80%;--y:46%;--r:-24deg;--t:36s;--dx:26px;--dy:30px;--spin:16deg}
+.p6{--w:40px;--x:78%;--y:14%;--r:-6deg;--t:27s;--dx:-28px;--dy:26px;--spin:-22deg}
+
+/* ---------- section frame ---------- */
+section.s{padding:clamp(72px,11vw,140px) 0 0}
+.s h2{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:0;word-spacing:.14em;margin:0 0 14px;max-width:18ch;text-wrap:balance}
+.s .lede{font-size:clamp(16px,1.6vw,19px);color:var(--mute);margin:0 0 36px;max-width:36em}
+.pill{display:inline-block;background:var(--gold);color:var(--n8);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+
+/* ---------- 2. the example, driven by scroll ---------- */
+.scene{position:relative}
+.stage{padding-bottom:20px}
+.cards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:3px;padding:22px 22px 20px;box-shadow:0 18px 60px rgba(0,0,0,.45),0 0 0 1px rgba(232,188,91,.25)}
+.sheet .pill{position:absolute;top:-12px;right:16px}
+.sheet h3{font-size:13.5px;font-weight:700;color:#5A6585;margin:0 0 8px}
+.sheet p{margin:0 0 12px;font-size:15.5px}
+.enq{transform:rotate(-1.2deg)}
+.sheet small{display:block;font-size:12.5px;color:#5A6585;margin:0 0 6px}
+table.staff{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.staff th,.staff td{text-align:left;padding:4px 6px;border-bottom:1px solid #E4DBC0}
+.staff th{font-size:12px;color:#5A6585}.staff th:first-child,.staff td:first-child{width:14%}
+.staff td.gap{color:#9AA2B8;text-align:center}
+mark{color:inherit;background-color:transparent;padding:0 2px;background-image:linear-gradient(rgba(232,188,91,.85),rgba(232,188,91,.85));background-repeat:no-repeat;background-position:0 90%;background-size:100% 62%;transition:background-size .55s ease}
+.ask{margin:6px 0 10px 20px;padding:0}.ask li{margin:7px 0;font-size:15px}
+.ask li{transition:opacity .5s,transform .5s}
+.sign{margin:12px 0 0}
+.ready{display:inline-block;margin-top:6px;font-weight:700;font-size:14px;color:var(--n8);background:var(--gold);padding:4px 10px;border-radius:3px;transition:opacity .5s}
+.reply{border-top:5px solid var(--gold)}
+.arrow{display:none}
+/* hidden until the scroll reaches them, only when the script is running and motion is allowed */
+.prep mark{background-size:0% 62%}
+.prep mark.lit{background-size:100% 62%}
+.prep .ask li{opacity:0;transform:translateY(10px)}
+.prep .ask li.on{opacity:1;transform:none}
+.prep .ready{opacity:0}.prep .ready.on{opacity:1}
+/* the pinned version: a wide, tall screen */
+.scene.scrub{height:330vh}
+.scene.scrub .stage{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px 0}
+.scene.scrub .enq{opacity:calc(1 - var(--p,0)*.45)}
+
+/* ---------- 3. how it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.step{background:linear-gradient(160deg,var(--n7),var(--n8));border:1px solid rgba(232,188,91,.28);border-radius:6px;padding:30px 28px 32px;min-height:400px;display:flex;flex-direction:column}
+.step svg{width:176px;height:176px;stroke:var(--gold);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
+.step .hot{fill:var(--gold);stroke:none}
+.step h3{font-family:var(--serif);font-size:clamp(26px,3vw,36px);line-height:1.1;margin:26px 0 8px;display:flex;align-items:baseline;gap:14px}
+.step h3 b{font-size:1.5em;font-weight:700;color:var(--gold);line-height:1}
+.step p{margin:0;font-size:17px;color:var(--cream);max-width:30em}
+
+@media (min-width:1100px) and (min-height:560px){
+  #how{padding:56px 0 0}
+  #how .wrap{max-width:1240px}
+  #how h2{font-size:clamp(30px,3.4vw,46px);margin-bottom:8px;max-width:none}
+  #how .lede{margin-bottom:22px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .step{min-height:0;padding:20px 18px 22px}
+  .step svg{width:72px;height:72px;margin-bottom:14px}
+  .step h3{font-size:24px;margin:8px 0 8px;gap:10px}
+  .step p{font-size:16px}
+}
+
+/* ---------- 4. request access ---------- */
+.end{position:relative;margin-top:0;padding:clamp(40px,5vw,72px) 0 48px;text-align:center;background:radial-gradient(ellipse 55% 50% at 50% 38%,rgba(232,188,91,.2),rgba(232,188,91,0) 70%),var(--n9)}
+.end h2{margin:0 auto 22px;max-width:16ch}
+.fine{max-width:46em;margin:40px auto 0;font-size:13.5px;color:var(--mute)}
+
+/* ---------- the request form ---------- */
+.overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,6,18,.8);overflow:auto}
+.overlay[hidden]{display:none}
+.box{border:1px solid rgba(232,188,91,.45);border-radius:8px;background:linear-gradient(160deg,var(--n7),var(--n8));color:var(--cream);padding:0;width:min(480px,100%);max-height:calc(100svh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
+.form{position:relative;padding:28px 26px 26px}
+.form h2{font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.05;word-spacing:.14em;margin:0 0 8px}
+.form .intro{margin:0 0 6px;color:var(--mute);font-size:16px}
+.form label{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}
+.form input[type=text],.form input[type=email],.form input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--cream);background:#0A1230;border:1px solid #3A4A7C;border-radius:4px;padding:12px}
+.form input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.form .hp{display:none}
+.form .h-captcha{margin-top:16px;min-height:0}
+.form .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,239,217,.4)}
+.btn.ghost:hover{background:rgba(246,239,217,.1);transform:none}
+.btn[disabled]{opacity:.65;cursor:progress;transform:none}
+.msg{margin:16px 0 0;font-size:16px;line-height:1.45}
+.msg.err{color:#FFC2B8;border-left:3px solid #FFC2B8;padding-left:12px}
+.done h2{margin-bottom:12px}.done p{margin:0 0 20px;font-size:17px}
+.x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.x:hover{color:var(--cream)}
+
+/* hidden everywhere except phones (see the phone block at the end) */
+.tag-ph,.ph{display:none}
+
+/* ---------- phone ---------- */
+@media (max-width:899px){
+  .cards{grid-template-columns:minmax(0,1fr);gap:34px}
+  .arrow{display:block;text-align:center;color:var(--gold);font-size:14px;margin:-8px 0}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{min-height:0}.step svg{width:132px;height:132px;margin-bottom:14px}
+  .wrap{padding:0 18px}
+}
+/* papers live only in the side gutters; they are removed wherever the gutters get narrow, and on phones */
+@media (max-width:1180px){.p3,.p6{display:none}}
+@media (max-width:960px){.p2,.p5{display:none}}
+@media (max-width:700px){.paper{display:none}}
+@media (max-width:899px) and (orientation:portrait){.title{font-size:min(19vw,14svh)}}
+/* ---------- phones only (700px and narrower): one side margin, one gap between sections ---------- */
+@media (max-width:700px){
+  :root{--gutter:20px;--gap:80px}
+  .wrap{padding:0 var(--gutter)}
+  p,li,h3,small{text-wrap:pretty}
+  h2{text-wrap:balance}
+  .lap{display:none}.ph{display:inline}.ph.l{display:block}
+  .nb{white-space:nowrap}
+
+  /* first screen: everything is a smooth function of the screen's width (vw) and height (svh), anchored to two measured points:
+     440x956 (iPhone Pro Max) and 375x667 (small iPhone). Gaps are measured between the VISIBLE letters (ascenders to descenders),
+     so each margin below is the target gap corrected by the font's own built-in space (the 0.xx numbers are those corrections, in em). */
+  .hero{
+    --fs-t:clamp(24px,calc(3.08vw + 14.5px),30px);                                   /* SlipReady     26 -> 28 */
+    --fs-h:clamp(33px,min(calc(9.23vw + 1.4px),calc(2.08svh + 22.1px)),44px);        /* headline      36 -> 42 */
+    --fs-s:clamp(15px,calc(1.54vw + 10.2px),18px);                                   /* small line    16 -> 17 */
+    --bw:clamp(140px,calc(20vw + 75px),170px);                                       /* button width 150 -> 163 */
+    --G0:clamp(36px,calc(16.26svh - 54.5px),108px);                                   /* top edge to SlipReady        52 -> 100 */
+    --G1:clamp(24px,calc(7.27svh - 13.5px),64px);                                    /* SlipReady to headline        36 -> 56  */
+    --G2:clamp(12px,calc(2.77svh + 2.5px),32px);                                     /* headline to small line       20 -> 28  */
+    --G3:clamp(16px,calc(4.15svh - 2.7px),44px);                                     /* small line to button         26 -> 38  */
+  }
+  .copy{display:flex;flex-direction:column;align-items:center;padding:calc(var(--G0) - .1314*var(--fs-t)) var(--gutter) 0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  .hero .title{order:1;font-family:"Playfair Display",var(--serif);font-weight:500;font-size:var(--fs-t);line-height:1;letter-spacing:0;color:#fff;text-shadow:none}
+  .hero .say{order:2;font-family:"Playfair Display",var(--serif);font-weight:600;font-size:var(--fs-h);line-height:1.2;letter-spacing:0;color:#fff;max-width:min(9em,100%);margin:calc(var(--G1) + .103*var(--fs-t) - .2324*var(--fs-h)) 0 0;text-wrap:balance;word-spacing:0}
+  .hero .line,.hero .for{display:none}
+  .hero .tag-ph{display:block;order:3;font-size:var(--fs-s);line-height:1.26;font-weight:400;color:rgba(255,255,255,.86);margin:calc(var(--G2) + .003*var(--fs-h) - .2435*var(--fs-s)) 0 0;max-width:19em;text-wrap:wrap}
+  .hero .cta{order:4;margin-top:calc(var(--G3) - .057*var(--fs-s));width:var(--bw);height:48px;padding:0;border-radius:8px;font:400 max(16px,var(--fs-s))/48px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--n8)}
+
+  /* the same gap above every section */
+  section.s{padding:var(--gap) 0 0}
+  .stage{padding-bottom:0}
+
+  /* last section */
+  .end{margin-top:0;padding:var(--gap) 0 0}
+  .end h2{margin:0 auto 28px}
+  .end .sub{margin:20px 0 0;font-size:16px}
+  .fine{max-width:none;margin:64px 0 0;padding:20px 0 40px;border-top:1px solid rgba(232,188,91,.22);font-size:14px;line-height:1.5}
+  .fine .l+.l{margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){.paper{animation:none}mark,.ask li,.ready,.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <picture>
+    <source media="(orientation:portrait)" type="image/webp" srcset="img/hero-phone.webp">
+    <source media="(orientation:portrait)" srcset="img/hero-phone.jpg">
+    <source type="image/webp" srcset="img/hero.webp">
+    <img class="art" src="img/hero.jpg" alt="An oil painting of a city at night: a storm of letters and envelopes swirls around one glowing blank sheet lit by a shaft of golden light." width="2200" height="1238" fetchpriority="high">
+  </picture>
+  <i class="paper p1"></i><i class="paper p2"></i><i class="paper p3"></i><i class="paper p4"></i><i class="paper p5"></i><i class="paper p6"></i>
+  <div class="copy">
+    <h1 class="title">SlipReady</h1>
+    <p class="line">Gets every customer enquiry ready for the quote&nbsp;slip.</p>
+    <p class="say">Stop chasing customers for missing details.</p>
+    <p class="for">For account executives at insurance brokers.</p>
+    <p class="tag-ph">Gets every enquiry at your brokerage ready for the quote&nbsp;slip.</p>
+    <button type="button" class="btn cta" data-open-form>Request access</button>
+  </div>
+</header>
+
+<main>
+<section class="s" id="example" aria-labelledby="ex-h">
+  <div class="wrap">
+    <h2 id="ex-h">A messy enquiry in. A finished follow-up out.</h2>
+    <p class="lede">Scroll to watch SlipReady find four problems and ask the customer about each one. Nothing is sent until the broker says so.</p>
+  </div>
+  <div class="scene" id="scene">
+    <div class="stage"><div class="wrap">
+      <div class="cards">
+        <article class="sheet enq" aria-label="Invented enquiry">
+          <span class="pill">Invented example</span>
+          <h3>The enquiry from Sunrise Bakery LLC</h3>
+          <p>Hello, we are Sunrise Bakery LLC and we need group medical cover for our <mark data-n="4">24 staff</mark>, starting 1 March 2027. Our current insurer is Northgate Health and the policy renews on 28 February 2027. We would like a 10% co-pay. Staff list attached.</p>
+          <small>Attached: staff list (Excel), some rows</small>
+          <table class="staff">
+            <tr><th>Row</th><th>Name</th><th>Date of birth</th></tr>
+            <tr><td>3</td><td>Noor Karim</td><td>02 Feb 1990</td></tr>
+            <tr><td>4</td><td><mark data-n="2">Omar Farid</mark></td><td>03 Mar 1985</td></tr>
+            <tr><td>6</td><td>Layla Mansour</td><td><mark data-n="1">(blank)</mark></td></tr>
+            <tr><td>9</td><td>Sami Haddad</td><td><mark data-n="3">14 Jun 2041</mark></td></tr>
+            <tr><td>11</td><td><mark data-n="2">Omar Farid</mark></td><td>03 Mar 1985</td></tr>
+          </table>
+        </article>
+        <div class="arrow" aria-hidden="true">SlipReady turns it into</div>
+        <article class="sheet reply" aria-label="Invented follow-up draft">
+          <span class="pill">Invented example</span>
+          <h3>The follow-up it drafted (not sent yet)</h3>
+          <p>Hello,<br>Thank you for your enquiry. So that we can ask insurers for quotes, please could you help with the following:</p>
+          <ol class="ask">
+            <li>Please send the date of birth for Layla Mansour.</li>
+            <li>Please confirm whether Omar Farid is listed more than once, or if these are different people.</li>
+            <li>Please check the date of birth for Sami Haddad: 14 Jun 2041 is in the future.</li>
+            <li>Please confirm the number of employees: your email says 24 but the staff list has 19. Which number is correct?</li>
+          </ol>
+          <p class="sign">Thank you,<br>Alex</p>
+          <span class="ready">Ready for the broker to approve</span>
+        </article>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="s" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <p class="lede">Four steps, and you are in the loop for the one that matters.</p>
+    <div class="steps">
+      <article class="step">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="34" width="68" height="46" rx="3"/><path d="M14 37l34 24 34-24"/><path d="M88 74h20M99 64l10 10-10 10"/></svg>
+        <h3><b>1</b>Forward</h3><p>Send the customer's enquiry and staff list to your SlipReady inbox.</p>
+      </article>
+      <article class="step">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="12" width="62" height="88" rx="3"/><path d="M38 34l6 6 11-12M38 58l6 6 11-12"/><path d="M64 36h14M64 60h14"/><circle class="hot" cx="46" cy="82" r="5"/><path d="M64 82h14"/></svg>
+        <h3><b>2</b>Check</h3><p>It checks both against your checklist and flags what's missing or unclear.</p>
+      </article>
+      <article class="step">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="12" y="22" width="96" height="76" rx="4"/><path d="M12 38h96"/><path d="M26 54h30M26 70h44M26 86h24"/><rect class="hot" x="62" y="48" width="36" height="12" rx="2" opacity=".9"/></svg>
+        <h3><b>3</b>Review</h3><p>You get one private email with what is found, what is missing and a <span class="nb">draft follow-up.</span></p>
+      </article>
+      <article class="step">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 58L108 16 82 104 56 76z"/><path d="M56 76L108 16"/><path d="M56 76l-2 18 14-12"/></svg>
+        <h3><b>4</b>Approve</h3><p>Reply "send" and the exact draft goes to the customer, with you in copy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="end" id="access">
+  <div class="wrap">
+    <h2 class="s-h" style="font-family:var(--serif);font-weight:700;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:0;word-spacing:.14em">Ready when your next enquiry lands.</h2>
+    <button type="button" class="btn" data-open-form>Request access</button>
+    <p class="sub"><span class="lap">No login. Access is by invitation while SlipReady is in early use.</span><span class="ph">By invitation for now.</span></p>
+    <p class="fine"><span class="lap">The example uses an invented company and people. Nothing reaches a customer without the broker's approval.</span><span class="ph l">The example is invented.</span><span class="ph l">Nothing is sent without the broker's approval.</span></p>
+  </div>
+</footer>
+
+<div class="overlay" id="access-dialog" role="dialog" aria-labelledby="form-h" hidden>
+<div class="box">
+  <form class="form" id="access-form" novalidate>
+    <button type="button" class="x" data-close-form aria-label="Close">&times;</button>
+    <h2 id="form-h">Request access</h2>
+    <p class="intro">Tell us who you are and we will reply to your work email.</p>
+    <label for="f-name">Full name</label>
+    <input id="f-name" name="name" type="text" autocomplete="name" required>
+    <label for="f-email">Work email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" required>
+    <label for="f-company">Company name</label>
+    <input id="f-company" name="company" type="text" autocomplete="organization" required>
+    <label for="f-emp">Number of employees</label>
+    <input id="f-emp" name="employees" type="number" inputmode="numeric" min="1" max="1000000" step="1" required>
+    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="h-captcha" data-captcha="true"></div>
+    <p class="msg" id="form-msg" role="status" aria-live="polite" hidden></p>
+    <div class="actions">
+      <button type="submit" class="btn" id="form-send">Send request</button>
+      <button type="button" class="btn ghost" data-close-form>Cancel</button>
+    </div>
+  </form>
+  <div class="form done" id="form-done" hidden>
+    <button type="button" class="x" data-close-form aria-label="Close">&times;</button>
+    <h2>Request sent</h2>
+    <p>Thank you. We will reply to the work email you gave.</p>
+    <button type="button" class="btn" data-close-form>Close</button>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+  /* Web3Forms access key: public by design (it can only send mail to its owner), so it is safe to ship in the page. */
+  var KEY='96e91071-e200-4448-abb2-739de2fdb652', ENDPOINT='https://api.web3forms.com/submit';
+  var dlg=document.getElementById('access-dialog'), form=document.getElementById('access-form'), done=document.getElementById('form-done'),
+      msg=document.getElementById('form-msg'), send=document.getElementById('form-send'), opener=null, sending=false, capLoaded=false;
+  function say(t,err){msg.hidden=!t; msg.textContent=t||''; msg.className='msg'+(err?' err':'')}
+  function open(btn){
+    opener=btn; form.hidden=false; done.hidden=true; say('');
+    dlg.hidden=false; document.body.style.overflow='hidden';
+    if(!capLoaded){capLoaded=true; var sc=document.createElement('script'); sc.src='https://web3forms.com/client/script.js'; sc.async=true; sc.defer=true; document.body.appendChild(sc)}  /* Web3Forms' free hCaptcha, loaded only when the form is opened */
+    var f=document.getElementById('f-name'); if(f) f.focus();
+  }
+  document.querySelectorAll('[data-open-form]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
+  /* A normal overlay, not a modal <dialog>: a modal sits in the browser's top layer, above hCaptcha's challenge, and hides it. No focus trap, no inert page, no click-outside-to-close, so nothing here can get in the challenge's way or lose what was typed. */
+  function closeForm(){ dlg.hidden=true; document.body.style.overflow=''; if(opener) opener.focus() }
+  function challengeOpen(){ return [].some.call(document.querySelectorAll('iframe'),function(f){
+    var t=((f.title||'')+' '+(f.src||'')).toLowerCase(); if(t.indexOf('challenge')<0) return false;
+    var b=f.getBoundingClientRect(), p=f.parentElement&&getComputedStyle(f.parentElement); return b.width>50&&b.height>50&&(!p||p.visibility!=='hidden') }) }
+  dlg.querySelectorAll('[data-close-form]').forEach(function(b){b.addEventListener('click',closeForm)});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !dlg.hidden && !challengeOpen()) closeForm() });
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); if(sending) return;
+    var v=function(n){return form.elements[n].value.trim()};
+    if(!form.checkValidity() || !v('name') || !v('company') || !(parseInt(v('employees'),10)>=1)){ form.reportValidity(); say('Please fill in every field. The number of employees must be 1 or more.',true); return }
+    var cap=form.querySelector('[name="h-captcha-response"]');
+    if(cap && !cap.value){ say('Please tick the box to confirm you are not a robot.',true); return }
+    var body={access_key:KEY, subject:'SlipReady access request: '+v('company'), from_name:'SlipReady access form',
+              name:v('name'), email:v('email'), replyto:v('email'), company:v('company'), employees:v('employees')};
+    if(cap) body['h-captcha-response']=cap.value;
+    if(form.elements.botcheck.checked) body.botcheck=true;
+    sending=true; send.disabled=true; send.textContent='Sending...'; say('');
+    var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort()},20000);
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal})
+      .then(function(r){return r.json().catch(function(){return null}).then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){
+        if(x.ok && x.j && x.j.success===true){ form.hidden=true; done.hidden=false; form.reset(); done.querySelector('.btn').focus() }
+        else{ var why=x.j && ((x.j.body && x.j.body.message) || x.j.message); say('Your request was not sent'+(why&&String(why).length<140?': '+why:'')+'. What you typed is still here, so you can try again.',true) }
+      })
+      .catch(function(){ say('Your request was not sent. Check your connection and try again. What you typed is still here.',true) })
+      .then(function(){ clearTimeout(timer); sending=false; send.disabled=false; send.textContent='Send request'; if(done.hidden){ try{ if(window.hcaptcha) hcaptcha.reset() }catch(e){} } });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var scene=document.getElementById('scene'); if(!scene) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)'), big=matchMedia('(min-width:900px) and (min-height:700px)');
+  var marks=[].slice.call(scene.querySelectorAll('mark[data-n]')), items=[].slice.call(scene.querySelectorAll('.ask li')), ready=scene.querySelector('.ready'), io=null;
+  function lit(k){marks.forEach(function(m){m.classList.toggle('lit',+m.getAttribute('data-n')<=k)})}
+  function asked(k){items.forEach(function(li,i){li.classList.toggle('on',i<k)}); ready.classList.toggle('on',k>=4)}
+  function tick(){
+    var r=scene.getBoundingClientRect(), span=r.height-innerHeight, p=Math.min(1,Math.max(0,-r.top/span));
+    scene.style.setProperty('--p',p.toFixed(3));
+    var k=p<.05?0:Math.min(4,Math.floor((p-.05)/.2)+1); lit(k); asked(p>.8?4:k>=4?3:k);
+  }
+  function mode(){
+    removeEventListener('scroll',tick); if(io){io.disconnect();io=null}
+    scene.classList.remove('prep','scrub'); scene.style.removeProperty('--p');
+    if(reduce.matches){lit(4);asked(4);return}
+    scene.classList.add('prep');
+    if(big.matches){scene.classList.add('scrub'); addEventListener('scroll',tick,{passive:true}); tick()}
+    else{
+      lit(4); asked(0);
+      io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ [1,2,3,4].forEach(function(n){setTimeout(function(){asked(n)},n*650)}); io.disconnect(); } })},{threshold:.3});
+      io.observe(scene.querySelector('.reply'));
+    }
+  }
+  [reduce,big].forEach(function(q){q.addEventListener('change',mode)}); mode();
+})();
+</script>
+</body>
+</html>

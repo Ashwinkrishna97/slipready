@@ -1,0 +1,12 @@
+Subject: Insurance enquiry - The Green Fork Bistro
+
+(Invented example. Forward this as an email with staff_list_greenfork_bistro.xlsx attached.)
+
+Hi,
+
+We run a small restaurant, The Green Fork Bistro, at 12 Example Lane, Testville. We would like a quote for
+employer's liability and public liability cover. We have 28 staff (list attached). Our annual turnover is about
+GBP 850,000 and we would like cover to start on 1 March.
+
+Thanks,
+Pat Example

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SlipReady - design B</title>
+<style>
+/* Design B. A full field of cobalt, heavy sans headline, centred. The email sits in an inbox row that runs off the bottom of the first screen. */
+:root{
+  --cobalt:#2340C8; --cobalt-d:#1A31A0; --white:#FFFFFF; --mist:#DCE3FA; --ink:#101A3D; --grey:#5B6685; --line:#E3E7F2; --flag:#E8452C;
+  --sans:"Avenir Next","Helvetica Neue","Segoe UI",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cobalt);color:var(--white);font-family:var(--sans);line-height:1.5;min-height:100vh;overflow-x:hidden}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.top{max-width:1100px;margin:0 auto;padding:22px 24px 0}
+.top .name{display:block;font-weight:800;font-size:24px;letter-spacing:-.01em;line-height:1.1}
+.top .tagline{display:block;font-size:14.5px;color:var(--mist);margin-top:2px}
+
+.hero{max-width:860px;margin:0 auto;padding:56px 24px 0;text-align:center}
+h1{font-weight:800;font-size:clamp(40px,7.2vw,84px);line-height:1;letter-spacing:-.015em;margin:0 auto 22px;max-width:12.5em;text-wrap:balance}
+.for{font-size:clamp(17px,2.2vw,21px);color:var(--mist);margin:0 0 30px}
+.btn{display:inline-block;background:var(--white);color:var(--cobalt-d);text-decoration:none;font-weight:700;font-size:17px;padding:15px 30px;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--mist);transform:translateY(-1px)}
+
+/* inbox */
+.inbox{max-width:760px;margin:52px auto 0;padding:0 16px}
+.panel{background:var(--white);color:var(--ink);border-radius:14px 14px 0 0;overflow:hidden;position:relative}
+.label{position:absolute;top:12px;right:14px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--mist);padding:3px 10px;border-radius:999px}
+details{border-top:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:12px minmax(0,1fr);column-gap:12px;align-items:start;padding:36px 20px 16px;border-bottom:1px solid var(--line)}
+summary::-webkit-details-marker{display:none}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--cobalt);margin-top:8px}
+.who{font-size:14px;color:var(--grey);margin:0}
+.subj{font-weight:700;font-size:19px;line-height:1.25;margin:2px 0 4px}
+.badge{display:inline-block;background:var(--flag);color:#fff;font-weight:700;font-size:13px;padding:2px 9px;border-radius:999px;margin-right:6px}
+.badge.ok{background:var(--ink)}
+.snip{font-size:14.5px;color:var(--grey)}
+.chev{display:none}
+.open{padding:6px 20px 8px 44px;text-align:left}
+.open p{margin:10px 0}
+.open .priv{font-weight:700}
+.rows{margin:12px 0 6px;padding:0;list-style:none;border:1px solid var(--line);border-radius:8px}
+.rows li{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);gap:12px;padding:10px 12px;font-size:14.5px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows b{font-weight:700}
+.draft{margin:14px 0 22px;padding:12px 14px;background:#F2F5FD;border-radius:8px;font-size:14.5px}
+.draft b{display:block;margin-bottom:4px}
+.draft ol{margin:0 0 0 18px;padding:0}
+details:not([open]) .snip::after{content:"  Click to open.";color:var(--cobalt)}
+
+@media (max-width:640px){
+  .hero{padding:40px 18px 0}
+  .inbox{margin-top:40px;padding:0 10px}
+  summary{padding:38px 14px 14px;column-gap:10px}
+  .open{padding:4px 14px 6px 14px}
+  .rows li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .top{padding:18px 18px 0}
+}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><span class="name">SlipReady</span><span class="tagline">Gets every customer enquiry ready for the quote slip.</span></div>
+
+<main>
+  <section class="hero">
+    <h1>Stop chasing customers for missing details.</h1>
+    <p class="for">For account executives at insurance brokers.</p>
+    <a class="btn" href="#access">Request access</a>
+  </section>
+
+  <section class="inbox" aria-label="Example email, invented">
+    <div class="panel">
+      <span class="label">Invented example</span>
+      <details open>
+        <summary>
+          <span class="dot" aria-hidden="true"></span>
+          <span>
+            <p class="who">SlipReady, to you only</p>
+            <p class="subj">Sunrise Bakery LLC: 4 things missing, draft ready</p>
+            <span class="snip"><span class="badge">4 missing</span><span class="badge ok">Draft ready</span></span>
+          </span>
+        </summary>
+        <div class="open">
+          <p><span class="priv">Private.</span> Read the draft below and, if it is right, reply "send". Nothing goes to the customer until you do.</p>
+          <ul class="rows">
+            <li><b>Date of birth</b><span>Layla Mansour (row 6)</span></li>
+            <li><b>Possible duplicate</b><span>Omar Farid (rows 4 and 11)</span></li>
+            <li><b>Impossible date</b><span>Sami Haddad: born in 2041</span></li>
+            <li><b>Number of employees</b><span>Email says 24, list has 19</span></li>
+          </ul>
+          <div class="draft">
+            <b>Draft to the customer (not sent yet)</b>
+            <ol><li>Please send the date of birth for Layla Mansour.</li><li>Please confirm whether Omar Farid is listed twice.</li><li>Please check the date of birth for Sami Haddad.</li></ol>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

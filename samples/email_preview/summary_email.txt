@@ -1,0 +1,62 @@
+CASE 4 - The Green Fork Bistro LLC
+WHAT'S NEW: the customer replied (update 2). Changed: annual limit, current insurer.
+PRIVATE - reply to this email to approve
+
+
+WHAT CHANGED
+
+Annual limit: was AED 150,000, now AED 200,000
+Current insurer: was not stated, now Acme Health
+
+STILL NEEDED
+
+Date of birth: Huda Jaber, Hamza Hamdan
+Possible duplicate: Rashid Khalil (rows 8 and 32)
+Impossible date of birth: Zayed Zaidi: 09 Mar 2041 is in the future
+Emirates ID: Yasmin Sulaiman (may be new, still waiting)
+Number of employees: email says 30, staff list has 18 employees
+Co-pay: customer wrote "10% for the kitchen staff only"; I kept 20% until you decide
+Policy renewal date: not stated in the email
+Claims history: not stated in the email
+Hospital network: not stated in the email
+
+CONFIRMED DETAILS
+
+Company name: The Green Fork Bistro LLC
+Trade licence: DED-884213
+Start date: 1 March 2027
+Annual limit: AED 200,000
+Co-pay: 20%
+Current insurer: Acme Health
+Dependents: spouses and children
+
+NOTES
+
+Any quote asked for with the old details must be requested again. I have not asked any insurer for a quote and I never invent a price.
+The email contained wording that tries to give instructions to the assistant. It was ignored.
+
+DRAFT FOLLOW-UP TO THE CUSTOMER (NOT SENT YET)
+
+Hello,
+
+Thank you for your enquiry. So that we can ask insurers for quotes, please could you help with the following:
+
+1. Date of birth for: Huda Jaber, Hamza Hamdan
+2. Please confirm whether Rashid Khalil is listed more than once, or if these are different people.
+3. Please check the date of birth for Zayed Zaidi: 09 Mar 2041 is in the future.
+4. Emirates ID for Yasmin Sulaiman, if available.
+5. You wrote "10% co-pay for the kitchen staff only", and earlier we had "20% co-pay". Is this a change, and does it apply to all employees or only some?
+6. Please confirm the number of employees: your email says 30 but the staff list has 18 employees. Which number is correct?
+7. When does your current policy renew?
+8. Please share your claims history for the last three years, or confirm there were no claims.
+9. Which hospital network would you like?
+
+Thank you,
+Ashwin
+
+SEND APPROVAL
+
+Customer address: customer@example.com (taken from the From line of the forwarded email)
+If approved I will email the draft above to customer@example.com, with you in CC.
+Reply "send" to this email to send EXACTLY this draft, once. Nothing is sent until you do.
+A customer reply can never approve anything: only you can, from your own address.
