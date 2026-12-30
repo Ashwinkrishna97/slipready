@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SlipReady</title>
-<meta name="description" content="SlipReady gets every customer enquiry ready for the quote slip. For account executives at insurance brokers.">
+<meta name="description" content="SlipReady gets every customer enquiry ready for the quote slip. For insurance brokers.">
 <style>
 /* SlipReady. One painting, two colours: night navy and lamp gold. The glowing sheet in the painting is never covered. */
 @font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(fonts/PlayfairDisplay-italic-latin.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/Inter-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
 :root{
   --n9:#060B1E; --n8:#0B1530; --n7:#13224A; --n6:#1C2F63;
@@ -21,36 +22,37 @@ body{margin:0;background:var(--n9);color:var(--cream);font-family:var(--sans);li
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.btn{border:0;cursor:pointer;font-family:inherit;display:inline-block;background:var(--gold);color:var(--n8);font-weight:700;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:4px;transition:background .15s,transform .15s}
+.btn{border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:var(--gold);color:var(--n8);font-weight:700;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:8px;transition:background .15s,transform .15s}
 .btn:hover{background:#F3CE82;transform:translateY(-1px)}
 
 /* ---------- 1. first screen ---------- */
-.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--n8)}
+/* Desktop (wider than 700px): every size and gap is a share of the screen HEIGHT (svh), so the block scales with the window and stays above the glowing sheet.
+   Gaps are measured between the visible letters; the .xxx*em numbers correct for each font's own built-in space. */
+.hero{position:relative;min-height:100svh;overflow:hidden;background:var(--n8);
+  --d-t:clamp(20px,3.55svh,36px);                 /* SlipReady            */
+  --d-h:clamp(32px,min(6.2svh,7.4vw),76px);       /* headline: the biggest text */
+  --d-s:clamp(15px,2.3svh,24px);                  /* small line           */
+  --d-p:clamp(11px,1.45svh,15px);                 /* label                */
+  --d-b:clamp(15px,2.3svh,22px)}                  /* button text          */
 .hero picture,.hero img.art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero img.art{object-fit:cover;object-position:50% 100%}   /* anchored to the bottom: the glowing sheet always stays in view */
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,11,30,.5),rgba(6,11,30,0) 55%);pointer-events:none}
-.copy{position:relative;z-index:2;text-align:center;padding:max(5svh,28px) 20px 0}
-.title{font-family:var(--serif);font-weight:700;font-size:min(17vw,17svh);line-height:.95;letter-spacing:-.025em;margin:0;color:var(--cream);text-shadow:0 0 60px rgba(232,188,91,.28)}
-.line{text-wrap:balance;margin:1.4svh 0 0;font-size:clamp(15px,1.6vw,20px);color:var(--mute)}
-.say{word-spacing:.1em;font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,44px);line-height:1.12;max-width:20ch;margin:3svh auto 1.2svh;color:var(--cream);text-wrap:balance}
-.for{margin:0 0 2.6svh;font-size:clamp(15px,1.5vw,18px);color:var(--cream)}
-.cta{display:inline-block}
+.copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(9.78svh - .1314*var(--d-t)) 24px 0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.brand{display:flex;align-items:center;gap:.42em;margin:0;font-family:"Playfair Display",var(--serif);font-weight:500;font-size:var(--d-t);line-height:1;letter-spacing:0;color:var(--cream)}
+.brand svg{width:1.2em;height:1.2em;flex:none;fill:var(--cream)}
+.brand .fold{opacity:.62}
+.label{display:inline-flex;align-items:center;gap:.6em;margin:calc(8.3svh - .103*var(--d-t)) 0 0;padding:.5em 1.15em;border:1px solid rgba(246,239,217,.38);border-radius:999px;background:rgba(11,21,48,.5);color:var(--gold);font-size:var(--d-p);font-weight:500;line-height:1.2;letter-spacing:.07em;text-transform:uppercase}
+.label svg{width:1.15em;height:1.15em;flex:none;fill:var(--gold)}
+.say{margin:calc(3.6svh - .2324*var(--d-h)) 0 0;font-family:"Playfair Display",var(--serif);font-weight:600;font-size:var(--d-h);line-height:1.2;letter-spacing:0;color:var(--cream);text-wrap:balance}
+.say .l1{display:block;white-space:nowrap}
+.say em{font-style:italic;font-weight:600;color:var(--gold)}
+.say .nw{white-space:nowrap}
+.small{margin:calc(3.9svh - .2435*var(--d-s)) 0 0;font-size:var(--d-s);line-height:1.26;font-weight:400;color:rgba(246,239,217,.9);max-width:92vw;text-wrap:balance;text-shadow:0 1px 12px rgba(6,11,30,.9),0 0 3px rgba(6,11,30,.6)}
+.cta{margin-top:calc(5.2svh - .057*var(--d-s));height:clamp(44px,6.8svh,62px);padding:0 clamp(20px,2.6svh,30px);border-radius:8px;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:500;font-size:var(--d-b);line-height:1;white-space:nowrap;
+  background:linear-gradient(#F1C969,#E2AF4C);box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.cta:hover{background:linear-gradient(#F6D580,#E8B957)}
+.learn{display:none}
 .sub{margin:12px 0 0;font-size:14px;color:var(--mute)}
-
-/* a few papers, drifting slowly, kept to the sky and the sides */
-.paper{position:absolute;z-index:1;width:var(--w);aspect-ratio:.74;background:
-  repeating-linear-gradient(to bottom,transparent 0 22%,rgba(11,21,48,.16) 22% 25%) 12% 24%/76% 64% no-repeat,
-  linear-gradient(140deg,#FBF4DD,#D9C79B);border-radius:2px;box-shadow:0 0 28px rgba(232,188,91,.35);
-  left:var(--x);top:var(--y);opacity:.9;transform:rotate(var(--r));animation:drift var(--t) ease-in-out infinite alternate;pointer-events:none}
-@keyframes drift{
-  from{transform:translate3d(0,0,0) rotate(var(--r))}
-  to{transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--r) + var(--spin)))}}
-.p1{--w:46px;--x:5%;--y:30%;--r:-18deg;--t:26s;--dx:34px;--dy:-26px;--spin:14deg}
-.p2{--w:30px;--x:14%;--y:50%;--r:22deg;--t:31s;--dx:-24px;--dy:30px;--spin:-18deg}
-.p3{--w:38px;--x:17%;--y:19%;--r:8deg;--t:34s;--dx:30px;--dy:22px;--spin:20deg}
-.p4{--w:50px;--x:90%;--y:26%;--r:16deg;--t:29s;--dx:-34px;--dy:-22px;--spin:-12deg}
-.p5{--w:32px;--x:80%;--y:46%;--r:-24deg;--t:36s;--dx:26px;--dy:30px;--spin:16deg}
-.p6{--w:40px;--x:78%;--y:14%;--r:-6deg;--t:27s;--dx:-28px;--dy:26px;--spin:-22deg}
 
 /* ---------- section frame ---------- */
 section.s{padding:clamp(72px,11vw,140px) 0 0}
@@ -116,30 +118,7 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
 .end h2{margin:0 auto 22px;max-width:16ch}
 .fine{max-width:46em;margin:40px auto 0;font-size:13.5px;color:var(--mute)}
 
-/* ---------- the request form ---------- */
-.overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(3,6,18,.8);overflow:auto}
-.overlay[hidden]{display:none}
-.box{border:1px solid rgba(232,188,91,.45);border-radius:8px;background:linear-gradient(160deg,var(--n7),var(--n8));color:var(--cream);padding:0;width:min(480px,100%);max-height:calc(100svh - 28px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);margin:auto}
-.form{position:relative;padding:28px 26px 26px}
-.form h2{font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.05;word-spacing:.14em;margin:0 0 8px}
-.form .intro{margin:0 0 6px;color:var(--mute);font-size:16px}
-.form label{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}
-.form input[type=text],.form input[type=email],.form input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--cream);background:#0A1230;border:1px solid #3A4A7C;border-radius:4px;padding:12px}
-.form input:focus-visible{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
-.form .hp{display:none}
-.form .h-captcha{margin-top:16px;min-height:0}
-.form .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,239,217,.4)}
-.btn.ghost:hover{background:rgba(246,239,217,.1);transform:none}
-.btn[disabled]{opacity:.65;cursor:progress;transform:none}
-.msg{margin:16px 0 0;font-size:16px;line-height:1.45}
-.msg.err{color:#FFC2B8;border-left:3px solid #FFC2B8;padding-left:12px}
-.done h2{margin-bottom:12px}.done p{margin:0 0 20px;font-size:17px}
-.x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mute);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
-.x:hover{color:var(--cream)}
-
-/* hidden everywhere except phones (see the phone block at the end) */
-.tag-ph,.ph{display:none}
+.ph{display:none}
 
 /* ---------- phone ---------- */
 @media (max-width:899px){
@@ -149,11 +128,6 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
   .step{min-height:0}.step svg{width:132px;height:132px;margin-bottom:14px}
   .wrap{padding:0 18px}
 }
-/* papers live only in the side gutters; they are removed wherever the gutters get narrow, and on phones */
-@media (max-width:1180px){.p3,.p6{display:none}}
-@media (max-width:960px){.p2,.p5{display:none}}
-@media (max-width:700px){.paper{display:none}}
-@media (max-width:899px) and (orientation:portrait){.title{font-size:min(19vw,14svh)}}
 /* ---------- phones only (700px and narrower): one side margin, one gap between sections ---------- */
 @media (max-width:700px){
   :root{--gutter:20px;--gap:80px}
@@ -170,18 +144,23 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
     --fs-t:clamp(24px,calc(3.08vw + 14.5px),30px);                                   /* SlipReady     26 -> 28 */
     --fs-h:clamp(33px,min(calc(9.23vw + 1.4px),calc(2.08svh + 22.1px)),44px);        /* headline      36 -> 42 */
     --fs-s:clamp(15px,calc(1.54vw + 10.2px),18px);                                   /* small line    16 -> 17 */
-    --bw:clamp(140px,calc(20vw + 75px),170px);                                       /* button width 150 -> 163 */
-    --G0:clamp(36px,calc(16.26svh - 54.5px),108px);                                   /* top edge to SlipReady        52 -> 100 */
-    --G1:clamp(24px,calc(7.27svh - 13.5px),64px);                                    /* SlipReady to headline        36 -> 56  */
-    --G2:clamp(12px,calc(2.77svh + 2.5px),32px);                                     /* headline to small line       20 -> 28  */
-    --G3:clamp(16px,calc(4.15svh - 2.7px),44px);                                     /* small line to button         26 -> 38  */
+    --G0:clamp(28px,calc(17.3svh - 81.4px),90px);                                    /* top edge to the logo         34 -> 84 */
+    --GA:clamp(12px,calc(15.22svh - 85.5px),64px);                                   /* logo to label                16 -> 60 */
+    --GB:clamp(10px,calc(4.15svh - 11.7px),30px);                                    /* label to headline            16 -> 28 */
+    --G2:clamp(12px,calc(4.15svh - 11.7px),32px);                                     /* headline to small line       16 -> 28 */
+    --G3:clamp(14px,calc(6.23svh - 21.6px),44px);                                    /* small line to button         20 -> 38 */
   }
-  .copy{display:flex;flex-direction:column;align-items:center;padding:calc(var(--G0) - .1314*var(--fs-t)) var(--gutter) 0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-  .hero .title{order:1;font-family:"Playfair Display",var(--serif);font-weight:500;font-size:var(--fs-t);line-height:1;letter-spacing:0;color:#fff;text-shadow:none}
-  .hero .say{order:2;font-family:"Playfair Display",var(--serif);font-weight:600;font-size:var(--fs-h);line-height:1.2;letter-spacing:0;color:#fff;max-width:min(9em,100%);margin:calc(var(--G1) + .103*var(--fs-t) - .2324*var(--fs-h)) 0 0;text-wrap:balance;word-spacing:0}
-  .hero .line,.hero .for{display:none}
-  .hero .tag-ph{display:block;order:3;font-size:var(--fs-s);line-height:1.26;font-weight:400;color:rgba(255,255,255,.86);margin:calc(var(--G2) + .003*var(--fs-h) - .2435*var(--fs-s)) 0 0;max-width:19em;text-wrap:wrap}
-  .hero .cta{order:4;margin-top:calc(var(--G3) - .057*var(--fs-s));width:var(--bw);height:48px;padding:0;border-radius:8px;font:400 max(16px,var(--fs-s))/48px Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--n8)}
+  .copy{padding:calc(var(--G0) - .1314*var(--fs-t)) var(--gutter) 0}
+  .brand{align-self:flex-start;font-size:var(--fs-t)}
+  .label{margin-top:calc(var(--GA) - .103*var(--fs-t));font-size:12px;padding:.45em 1.05em}
+  .say{font-weight:600;font-size:var(--fs-h);margin-top:calc(var(--GB) - .2324*var(--fs-h));color:#fff}
+  .say .l1{display:block}.say .m{display:block}.say .nw{display:block}
+  .small{font-size:var(--fs-s);max-width:19em;margin-top:calc(var(--G2) + .003*var(--fs-h) - .2435*var(--fs-s));text-wrap:wrap;color:rgba(255,255,255,.86)}
+  .cta{margin-top:calc(var(--G3) - .057*var(--fs-s));height:48px;padding:0 24px;font-weight:400;font-size:max(16px,var(--fs-s));background:var(--gold);box-shadow:none;color:var(--n8)}
+  .cta:hover{background:#F3CE82}
+  /* "Learn how it works" sits at the bottom, under the painting's sheet; the script hides it if it would touch the sheet or the button */
+  .learn{display:inline-flex;align-items:center;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));height:32px;padding:0 16px;gap:.4em;border:1px solid rgba(246,239,217,.3);border-radius:999px;background:rgba(11,21,48,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(246,239,217,.92);font:400 14px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;white-space:nowrap}
+  .learn.off{visibility:hidden}
 
   /* the same gap above every section */
   section.s{padding:var(--gap) 0 0}
@@ -194,7 +173,40 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
   .fine{max-width:none;margin:64px 0 0;padding:20px 0 40px;border-top:1px solid rgba(232,188,91,.22);font-size:14px;line-height:1.5}
   .fine .l+.l{margin-top:4px}
 }
-@media (prefers-reduced-motion:reduce){.paper{animation:none}mark,.ask li,.ready,.btn{transition:none}html{scroll-behavior:auto}}
+/* ---------- short phones (under 740px tall): no label, tighter gaps, scaled from the visible height (svh) ----------
+   Targets at 375x667, as visible gaps between the letters: top 24, logo to headline 44, headline to small line 20, small line to button 26.
+   Shorter screens shrink all four gaps evenly (k = visible height / 667). Text sizes are not touched. */
+@media (max-width:700px) and (max-height:739px){
+  .hero{--k:calc(100svh / 667);--G0:calc(24 * var(--k) - 1px);--GL:calc(44 * var(--k) - 3px);--G2:calc(20 * var(--k));--G3:calc(26 * var(--k) - 1px)}
+  .label{display:none}
+  .say{margin-top:calc(var(--GL) + .103*var(--fs-t) - .2324*var(--fs-h))}
+}
+/* ---------- laptops (wider than 700px) ----------
+   Headline 56px at 1440x610, growing smoothly to 64px at 1440x800 (and on with the height). Logo 28px, 28px from the top. Small line 20px.
+   The whole group sits high, in the dark sky; under 700px tall the label goes to make room. Gaps are visible gaps between letters, from the visible height. */
+@media (min-width:701px){
+  .hero{--d-t:28px;--d-h:clamp(52px,min(calc(4.211svh + 30.3px),7.4vw),78px);--d-s:20px}
+  .copy{padding-top:27px}
+  .label{margin-top:calc(3.6svh + .103*var(--d-t))}
+  .say{margin-top:calc(2.8svh - .2324*var(--d-h))}
+  .small{margin-top:calc(max(14px,2.3svh) + .003*var(--d-h) - .2435*var(--d-s));color:#FBF3DC}
+  .cta{margin-top:calc(max(18px,2.9svh) - .057*var(--d-s))}
+  /* a soft navy shade behind the headline and small line: it fades out in every direction (two eased fades multiplied), so it has no edge, no box and no blur;
+     it is gone by the bottom of the button, so the light beam below the button stays bright */
+  .copy::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:calc(var(--d-h)*34);height:100%;transform:translateX(-50%);pointer-events:none;
+    background:rgba(6,11,30,.84);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.04) 8%,rgba(0,0,0,.2) 16%,rgba(0,0,0,.52) 24%,rgba(0,0,0,.85) 32%,#000 40%,#000 60%,rgba(0,0,0,.85) 68%,rgba(0,0,0,.52) 76%,rgba(0,0,0,.2) 84%,rgba(0,0,0,.04) 92%,transparent 100%),
+      linear-gradient(to bottom,#000 0,#000 56%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.66) 76%,rgba(0,0,0,.38) 85%,rgba(0,0,0,.14) 93%,rgba(0,0,0,.03) 98%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.04) 8%,rgba(0,0,0,.2) 16%,rgba(0,0,0,.52) 24%,rgba(0,0,0,.85) 32%,#000 40%,#000 60%,rgba(0,0,0,.85) 68%,rgba(0,0,0,.52) 76%,rgba(0,0,0,.2) 84%,rgba(0,0,0,.04) 92%,transparent 100%),
+      linear-gradient(to bottom,#000 0,#000 56%,rgba(0,0,0,.9) 66%,rgba(0,0,0,.66) 76%,rgba(0,0,0,.38) 85%,rgba(0,0,0,.14) 93%,rgba(0,0,0,.03) 98%,transparent 100%);
+    mask-composite:intersect}
+}
+@media (min-width:701px) and (max-height:699px){
+  .label{display:none}
+  .say{margin-top:calc(4.4svh + .103*var(--d-t) - .2324*var(--d-h))}
+}
+@media (prefers-reduced-motion:reduce){mark,.ask li,.ready,.btn{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -206,15 +218,14 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
     <source type="image/webp" srcset="img/hero.webp">
     <img class="art" src="img/hero.jpg" alt="An oil painting of a city at night: a storm of letters and envelopes swirls around one glowing blank sheet lit by a shaft of golden light." width="2200" height="1238" fetchpriority="high">
   </picture>
-  <i class="paper p1"></i><i class="paper p2"></i><i class="paper p3"></i><i class="paper p4"></i><i class="paper p5"></i><i class="paper p6"></i>
   <div class="copy">
-    <h1 class="title">SlipReady</h1>
-    <p class="line">Gets every customer enquiry ready for the quote&nbsp;slip.</p>
-    <p class="say">Stop chasing customers for missing details.</p>
-    <p class="for">For account executives at insurance brokers.</p>
-    <p class="tag-ph">Gets every enquiry at your brokerage ready for the quote&nbsp;slip.</p>
-    <button type="button" class="btn cta" data-open-form>Request access</button>
+    <p class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10.5 3.2l17.4 2.3-3 19.4-12.9 3z"/><path class="fold" d="M11.6 25.4L3.4 21.6l8.9-1.7z"/></svg><span class="title">SlipReady</span></p>
+    <p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z"/></svg>For insurance brokers</p>
+    <h1 class="say"><span class="l1"><span class="m">Stop chasing</span> <span class="m">customers for</span></span> <span class="nw"><em>missing details</em>.</span></h1>
+    <p class="small">Gets every enquiry at your brokerage ready for the quote&nbsp;slip.</p>
+    <a class="btn cta" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKdOxzOJ8GjCVCZFH6PqqgFhdnMwzcGFTISq6kMJp9CvECw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Request early access <span aria-hidden="true">&rarr;</span></a>
   </div>
+  <a class="learn" href="#how">Learn how it works <span aria-hidden="true">&darr;</span></a>
 </header>
 
 <main>
@@ -288,87 +299,11 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
 <footer class="end" id="access">
   <div class="wrap">
     <h2 class="s-h" style="font-family:var(--serif);font-weight:700;font-size:clamp(32px,5vw,60px);line-height:1.05;letter-spacing:0;word-spacing:.14em">Ready when your next enquiry lands.</h2>
-    <button type="button" class="btn" data-open-form>Request access</button>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeqKdOxzOJ8GjCVCZFH6PqqgFhdnMwzcGFTISq6kMJp9CvECw/viewform?usp=header" target="_blank" rel="noopener noreferrer">Request early access <span aria-hidden="true">&rarr;</span></a>
     <p class="sub"><span class="lap">No login. Access is by invitation while SlipReady is in early use.</span><span class="ph">By invitation for now.</span></p>
     <p class="fine"><span class="lap">The example uses an invented company and people. Nothing reaches a customer without the broker's approval.</span><span class="ph l">The example is invented.</span><span class="ph l">Nothing is sent without the broker's approval.</span></p>
   </div>
 </footer>
-
-<div class="overlay" id="access-dialog" role="dialog" aria-labelledby="form-h" hidden>
-<div class="box">
-  <form class="form" id="access-form" novalidate>
-    <button type="button" class="x" data-close-form aria-label="Close">&times;</button>
-    <h2 id="form-h">Request access</h2>
-    <p class="intro">Tell us who you are and we will reply to your work email.</p>
-    <label for="f-name">Full name</label>
-    <input id="f-name" name="name" type="text" autocomplete="name" required>
-    <label for="f-email">Work email</label>
-    <input id="f-email" name="email" type="email" autocomplete="email" required>
-    <label for="f-company">Company name</label>
-    <input id="f-company" name="company" type="text" autocomplete="organization" required>
-    <label for="f-emp">Number of employees</label>
-    <input id="f-emp" name="employees" type="number" inputmode="numeric" min="1" max="1000000" step="1" required>
-    <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="h-captcha" data-captcha="true"></div>
-    <p class="msg" id="form-msg" role="status" aria-live="polite" hidden></p>
-    <div class="actions">
-      <button type="submit" class="btn" id="form-send">Send request</button>
-      <button type="button" class="btn ghost" data-close-form>Cancel</button>
-    </div>
-  </form>
-  <div class="form done" id="form-done" hidden>
-    <button type="button" class="x" data-close-form aria-label="Close">&times;</button>
-    <h2>Request sent</h2>
-    <p>Thank you. We will reply to the work email you gave.</p>
-    <button type="button" class="btn" data-close-form>Close</button>
-  </div>
-</div>
-</div>
-
-<script>
-(function(){
-  /* Web3Forms access key: public by design (it can only send mail to its owner), so it is safe to ship in the page. */
-  var KEY='96e91071-e200-4448-abb2-739de2fdb652', ENDPOINT='https://api.web3forms.com/submit';
-  var dlg=document.getElementById('access-dialog'), form=document.getElementById('access-form'), done=document.getElementById('form-done'),
-      msg=document.getElementById('form-msg'), send=document.getElementById('form-send'), opener=null, sending=false, capLoaded=false;
-  function say(t,err){msg.hidden=!t; msg.textContent=t||''; msg.className='msg'+(err?' err':'')}
-  function open(btn){
-    opener=btn; form.hidden=false; done.hidden=true; say('');
-    dlg.hidden=false; document.body.style.overflow='hidden';
-    if(!capLoaded){capLoaded=true; var sc=document.createElement('script'); sc.src='https://web3forms.com/client/script.js'; sc.async=true; sc.defer=true; document.body.appendChild(sc)}  /* Web3Forms' free hCaptcha, loaded only when the form is opened */
-    var f=document.getElementById('f-name'); if(f) f.focus();
-  }
-  document.querySelectorAll('[data-open-form]').forEach(function(b){b.addEventListener('click',function(){open(b)})});
-  /* A normal overlay, not a modal <dialog>: a modal sits in the browser's top layer, above hCaptcha's challenge, and hides it. No focus trap, no inert page, no click-outside-to-close, so nothing here can get in the challenge's way or lose what was typed. */
-  function closeForm(){ dlg.hidden=true; document.body.style.overflow=''; if(opener) opener.focus() }
-  function challengeOpen(){ return [].some.call(document.querySelectorAll('iframe'),function(f){
-    var t=((f.title||'')+' '+(f.src||'')).toLowerCase(); if(t.indexOf('challenge')<0) return false;
-    var b=f.getBoundingClientRect(), p=f.parentElement&&getComputedStyle(f.parentElement); return b.width>50&&b.height>50&&(!p||p.visibility!=='hidden') }) }
-  dlg.querySelectorAll('[data-close-form]').forEach(function(b){b.addEventListener('click',closeForm)});
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !dlg.hidden && !challengeOpen()) closeForm() });
-  form.addEventListener('submit',function(e){
-    e.preventDefault(); if(sending) return;
-    var v=function(n){return form.elements[n].value.trim()};
-    if(!form.checkValidity() || !v('name') || !v('company') || !(parseInt(v('employees'),10)>=1)){ form.reportValidity(); say('Please fill in every field. The number of employees must be 1 or more.',true); return }
-    var cap=form.querySelector('[name="h-captcha-response"]');
-    if(cap && !cap.value){ say('Please tick the box to confirm you are not a robot.',true); return }
-    var body={access_key:KEY, subject:'SlipReady access request: '+v('company'), from_name:'SlipReady access form',
-              name:v('name'), email:v('email'), replyto:v('email'), company:v('company'), employees:v('employees')};
-    if(cap) body['h-captcha-response']=cap.value;
-    if(form.elements.botcheck.checked) body.botcheck=true;
-    sending=true; send.disabled=true; send.textContent='Sending...'; say('');
-    var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort()},20000);
-    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body),signal:ctl.signal})
-      .then(function(r){return r.json().catch(function(){return null}).then(function(j){return {ok:r.ok,j:j}})})
-      .then(function(x){
-        if(x.ok && x.j && x.j.success===true){ form.hidden=true; done.hidden=false; form.reset(); done.querySelector('.btn').focus() }
-        else{ var why=x.j && ((x.j.body && x.j.body.message) || x.j.message); say('Your request was not sent'+(why&&String(why).length<140?': '+why:'')+'. What you typed is still here, so you can try again.',true) }
-      })
-      .catch(function(){ say('Your request was not sent. Check your connection and try again. What you typed is still here.',true) })
-      .then(function(){ clearTimeout(timer); sending=false; send.disabled=false; send.textContent='Send request'; if(done.hidden){ try{ if(window.hcaptcha) hcaptcha.reset() }catch(e){} } });
-  });
-})();
-</script>
 
 <script>
 (function(){
@@ -395,6 +330,30 @@ mark{color:inherit;background-color:transparent;padding:0 2px;background-image:l
     }
   }
   [reduce,big].forEach(function(q){q.addEventListener('change',mode)}); mode();
+})();
+</script>
+<script>
+/* Phones: hide "Learn how it works" if it would touch the painting's glowing sheet or the button.
+   The sheet's place is known from the painting (as a share of the image), and the image is anchored to the bottom of the screen. */
+(function(){
+  var hero=document.querySelector('.hero'), link=hero.querySelector('.learn'), btn=hero.querySelector('.cta'), img=hero.querySelector('img.art');
+  var BOX={phone:[.285,.821,.743,.941],wide:[.385,.79,.605,.935]};
+  var phone=matchMedia('(max-width:700px)'), tall=matchMedia('(orientation:portrait)');
+  function hit(a,r){return a.l<r.r&&a.r>r.l&&a.t<r.b&&a.b>r.t}
+  function check(){
+    if(!phone.matches||!img.naturalWidth) return;
+    var h=hero.getBoundingClientRect(), nw=img.naturalWidth, nh=img.naturalHeight, b=BOX[tall.matches?'phone':'wide'],
+        k=Math.max(h.width/nw,h.height/nh), bw=nw*k, bh=nh*k, ox=(h.width-bw)/2, oy=h.height-bh,
+        sheet={l:ox+b[0]*bw,t:oy+b[1]*bh,r:ox+b[2]*bw,b:oy+b[3]*bh};
+    link.classList.remove('off');
+    var l=link.getBoundingClientRect(), c=btn.getBoundingClientRect(), g=2,
+        L={l:l.left-h.left-g,t:l.top-h.top-g,r:l.right-h.left+g,b:l.bottom-h.top+g},
+        C={l:c.left-h.left,t:c.top-h.top,r:c.right-h.left,b:c.bottom-h.top};
+    if(hit(L,sheet)||hit(L,C)) link.classList.add('off');
+  }
+  addEventListener('resize',check); addEventListener('orientationchange',check); img.addEventListener('load',check);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(check);
+  check();
 })();
 </script>
 </body>
