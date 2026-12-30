@@ -38,8 +38,9 @@ def set_in_env_file(name, value):
     os.chmod(ENV_FILE, 0o600)
 
 
-DATA = ROOT / "data"
-LOGS = ROOT / "logs"
+# Where saved cases and logs live. On the laptop these are the folders next to the code; on Railway the variables point at the permanent volume.
+DATA = Path(os.environ.get("DATA_DIR") or ROOT / "data")
+LOGS = Path(os.environ.get("LOGS_DIR") or ROOT / "logs")
 POLL_SECONDS = 60
 STATUS_PORT = 8765
 MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024

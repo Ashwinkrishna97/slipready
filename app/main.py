@@ -1,5 +1,6 @@
 """Runs on the broker's laptop: checks the inbox every minute and shows a small status page."""
 import json
+import os
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -47,7 +48,8 @@ def main():
     srv = HTTPServer(("127.0.0.1", config.STATUS_PORT), Status)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     print(f"Assistant running. Status page: http://127.0.0.1:{config.STATUS_PORT}")
-    print(f"Inbox address to forward to: {inbox}")
+    if os.environ.get("QUIET_STARTUP") != "yes":   # on Railway the address is kept out of the logs
+        print(f"Inbox address to forward to: {inbox}")
     log("startup", True)
     while True:
         STATE["last_check"] = time.strftime("%Y-%m-%d %H:%M:%S")

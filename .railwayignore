@@ -1,0 +1,12 @@
+# Only the assistant is uploaded for the worker. Never upload private files, saved cases, or the website.
+.env
+.env.*
+data/
+logs/
+.venv/
+.git/
+site/
+tests/
+samples/
+tools/
+*.md
