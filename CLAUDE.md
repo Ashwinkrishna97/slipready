@@ -20,3 +20,8 @@ The user is not technical: explain in plain words. Plan is in BRIEF.md. Build on
 - Make ALL changes in ~/Desktop/slipready (the public repo's folder). Do not edit the old folder ~/Desktop/insurance-submission-assistant.
 - The assistant keeps running from the old folder until it moves to Railway; that is the only reason it still exists. Never copy .env, data/ or logs/ into this folder.
 - Commits use the GitHub no-reply email. Check for keys, real addresses and saved cases before every push.
+
+## Where the assistant runs
+- The email assistant runs on Railway (service `assistant`, with a volume at /data). The old laptop copy is STOPPED for good: never start it again while the Railway copy is running, because two copies would answer the same emails twice.
+- The Railway copy only starts checking email when the Railway variable GO_AHEAD is "yes". Its settings live in Railway's private variables, never in this repo.
+- A backup of the data from the day of the move is in ~/slipready-backups (private, outside the repo).
